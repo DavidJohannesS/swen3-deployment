@@ -21,15 +21,8 @@ containers:
       -e discovery.type=single-node
       -e xpack.security.enabled=false
       -e xpack.security.http.ssl.enabled=false
+      -e ES_JAVA_OPTS=-Xms1g -Xmx1g
     volumes: ['esdata']
-
-  - container_name: kibana
-    image: kibana:9.1.5
-    options: >-
-      --network host
-      -p 5601:5601
-      -e ELASTICSEARCH_HOSTS=http://localhost:9200
-    volumes: []
 
   - container_name: redpanda
     image: docker.redpanda.com/redpandadata/redpanda:v23.2.2
@@ -47,17 +40,8 @@ containers:
       -e REDPANDA_ADVERTISED_RPC_API=PLAINTEXT://localhost:33145
       -e REDPANDA_KAFKA_API=PLAINTEXT://0.0.0.0:9092
       -e REDPANDA_RPC_API=PLAINTEXT://0.0.0.0:33145
+      --memory 1g
     volumes: ['redpanda-data']
-
-  - container_name: redpanda-console
-    image: docker.redpanda.com/redpandadata/console:latest
-    options: >-
-      --network host
-      -p 8080:8080
-      -e KAFKA_BROKERS=localhost:9092
-      -e CONSOLE_BASE_PATH=http://localhost:8080
-      -e KAFKA_SCHEMA_REGISTRY=
-    volumes: []
 
   - container_name: minio
     image: quay.io/minio/minio
@@ -70,9 +54,3 @@ containers:
       -e MINIO_ROOT_PASSWORD=admin123
     command: minio server /data --console-address :9001
     volumes: ['minio-data']
-  - container_name: ai-server
-    image: ollama/ollama
-    options: >-
-      --network host
-      -p 11434:11434
-    volumes: []

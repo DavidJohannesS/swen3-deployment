@@ -23,7 +23,6 @@
   ansible.builtin.include_tasks: setup_paperless.yaml
   tags:
     - reset
-    - setup
 
 - name: Integration Testing
   ansible.builtin.include_tasks: integration_test.yaml
